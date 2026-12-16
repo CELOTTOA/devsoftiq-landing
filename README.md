@@ -26,15 +26,15 @@ Poi apri `http://localhost:8080`.
 
 ## Contenuti
 
-Il catalogo comprende 14 schede. La sezione Studi presenta LaborOS - PortalWeb, LaborOS Control Hub, GenomeOS e FiscalSearch in quattro riquadri di pari rilievo, su due colonne desktop e una su mobile. Ogni riquadro distingue ambito, disponibilità, descrizione e dettagli; il bundle LaborOS è presentato separatamente e comprende solo PortalWeb e Control Hub. FiscalSearch usa il logo originale ottimizzato in WebP e un contatto email, senza anticipare sito pubblico, prezzi o disponibilità commerciale. IndexOS Azienda è presentato separatamente da IndexOS, con il logo fornito. Ogni scheda distingue la descrizione breve dai dettagli tecnici. I contenuti tecnici precedenti restano consultabili nelle sezioni espandibili.
+Il catalogo comprende 16 schede. La sezione Studi presenta LaborOS - PortalWeb, LaborOS Control Hub, GenomeOS, FiscalSearch, OCRIQ e MedIQ Studio in sei riquadri di pari rilievo, su due colonne desktop e una su mobile. OCRIQ (anteprima Windows) e MedIQ Studio (download in preparazione, scheda collegata a `https://www.laboros.it/mediq/`) riprendono stato, piattaforme e prezzi dai rispettivi README; i loghi sono ritagli 176×176 dei simboli originali in `assets/logos/ocriq.*` e `assets/logos/mediq.*`. Ogni riquadro distingue ambito, disponibilità, descrizione e dettagli; il bundle LaborOS è presentato separatamente e comprende solo PortalWeb e Control Hub. FiscalSearch usa il logo originale ottimizzato in WebP e un contatto email, senza anticipare sito pubblico, prezzi o disponibilità commerciale. IndexOS Azienda è presentato separatamente da IndexOS, con il logo fornito. Ogni scheda distingue la descrizione breve dai dettagli tecnici. I contenuti tecnici precedenti restano consultabili nelle sezioni espandibili.
 
 I prezzi, gli stati dei prodotti e i numeri tecnici provengono dalla landing originale; non sono stati verificati sui servizi esterni. Il testo sul controllo dei dati distingue i prodotti locali dai flussi connessi.
 
-Il tema chiaro è quello iniziale; la scelta manuale viene ricordata nel browser. I caratteri Fraunces e DM Sans sono serviti da assets/fonts con licenza OFL. Il sito funziona anche senza JavaScript: tutte le schede e i dettagli sono disponibili e i controlli che richiedono script vengono nascosti.
+Il design "2040" usa una notte indaco come tema iniziale e un giorno perla come alternativa; la scelta manuale viene ricordata nel browser. I quattro colori delle famiglie formano lo spettro dell'orbita dei prodotti nell'hero (16 nodi disposti per famiglia, griglia 4×4 sotto i 768 px) e della luce di sfondo. L'unico movimento non richiesto è l'accensione dei nodi al caricamento, disattivata con la riduzione del movimento. Il carattere è DM Sans, servito da assets/fonts con licenza OFL; i file Fraunces restano in assets/fonts ma non sono più usati. Il sito funziona anche senza JavaScript: tutte le schede e i dettagli sono disponibili e i controlli che richiedono script vengono nascosti.
 
 La sezione `#partner`, raggiungibile da navigazione, hero e footer, presenta i percorsi da valutare con agenzie, integratori e distributori: distribuzione commerciale, integrazioni e progetti pilota. Le FAQ distinguono i prezzi delle licenze finali dagli accordi commerciali e descrivono un eventuale approfondimento dei sorgenti in forma riservata. Le richieste di collaborazione e demo aprono il client email con oggetto e traccia del messaggio; il sito non invia messaggi né raccoglie dati tramite form.
 
-La tipografia usa i font di sistema, così la pagina si apre correttamente anche offline. Nessun font, script o foglio di stile viene caricato da CDN.
+Nessun font, script o foglio di stile viene caricato da CDN.
 
 Repo: https://github.com/CELOTTOA/devsoftiq-landing
 
@@ -44,7 +44,7 @@ Le cartelle `_archive`, `_shots` e `_review` restano locali e non sono incluse n
 
 ## SEO
 
-La home usa titolo e descrizione dedicati ai software per professionisti e imprese, URL canonico HTTPS, metadati Open Graph e Twitter con anteprima locale 1200×630, favicon quadrate e dati strutturati JSON-LD `Organization`, `WebSite`, `CollectionPage` e `ItemList`. Il catalogo strutturato riprende i nomi, le descrizioni e gli anchor delle 14 schede visibili; va aggiornato insieme alle schede quando cambiano i prodotti. Non contiene recensioni o offerte commerciali aggiunte per ottenere risultati avanzati.
+La home usa titolo e descrizione dedicati ai software per professionisti e imprese, URL canonico HTTPS, metadati Open Graph e Twitter con anteprima locale 1200×630, favicon quadrate e dati strutturati JSON-LD `Organization`, `WebSite`, `CollectionPage` e `ItemList`. Il catalogo strutturato riprende i nomi, le descrizioni e gli anchor delle 16 schede visibili; va aggiornato insieme alle schede quando cambiano i prodotti. Non contiene recensioni o offerte commerciali aggiunte per ottenere risultati avanzati.
 
 `sitemap.xml` contiene gli URL canonici della vetrina ed è indicata in `robots.txt`. Aggiornare `lastmod` solo per le pagine effettivamente modificate. Le pagine legali rimandano alla home con `/`, evitando collegamenti alla variante `/index.html`.
 

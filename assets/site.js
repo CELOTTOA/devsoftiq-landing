@@ -17,9 +17,9 @@
   });
   document.querySelector('[data-reset-preference]')?.addEventListener('click', () => {
     try { localStorage.removeItem('devsoftiq-theme'); } catch {}
-    root.dataset.theme = 'light';
+    root.dataset.theme = 'dark';
     updateThemeButton();
-    document.querySelector('.preference-status').textContent = 'Preferenza rimossa. Il sito usa il tema chiaro iniziale.';
+    document.querySelector('.preference-status').textContent = 'Preferenza rimossa. Il sito usa il tema scuro iniziale.';
   });
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
