@@ -8,6 +8,7 @@
   font-display: swap;
 }
 
+:root{--wrap:min(1280px,calc(100% - 80px))}
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -32,7 +33,6 @@
   --sector-impresa: #ffc46b;
   --sector-persone: #ff9acd;
   --glow: .55;
-  --wrap: min(1280px, calc(100% - 80px));
   --ease: cubic-bezier(.22, 1, .36, 1);
   --font-d: "DM Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-t: "DM Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -167,28 +167,32 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
 .btn-ghost:hover{background:var(--surface-2)}
 .hero-right{min-width:0}
 
-/* L'orbita: 14 prodotti disposti per famiglia sullo stesso anello. */
+/* I prodotti seguono l'ordine del catalogo, raggruppati per famiglia. */
 .panel{position:relative;padding:0;border:0;background:none}
 .panel-core{display:flex;flex-direction:column;align-items:center}
 .panel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .constellation{
-  --n:16;
-  --node:clamp(50px,5.2cqi,62px);
+  --n:18;
+  --step:calc(1turn / var(--n));
+  --rim:clamp(28px,7.2cqi,40px);
+  --r:calc(50cqi - var(--rim));
+  --node:clamp(40px,12cqi,50px);
   position:relative;
   width:min(100%,560px);
   aspect-ratio:1;
   container-type:inline-size;
 }
-.constellation{--r:calc(50cqi - 40px)}
-.constellation::before,.constellation::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-/* Anello spettrale: ogni arco ha il colore della famiglia dei nodi che attraversa (6 + 5 + 2 + 3 su 16 posizioni). */
+/* Anello e alone cambiano colore a metà tra due famiglie (7 + 5 + 3 + 3). */
+.constellation::before,.constellation::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from calc(var(--step) / -2),
+    var(--sector-studi) 0 calc(7 * var(--step)),
+    var(--sector-campo) 0 calc(12 * var(--step)),
+    var(--sector-impresa) 0 calc(15 * var(--step)),
+    var(--sector-persone) 0 1turn);
+}
 .constellation::before{
-  inset:40px;
-  background:conic-gradient(from -11.25deg,
-    var(--sector-studi) 0 135deg,
-    var(--sector-campo) 0 247.5deg,
-    var(--sector-impresa) 0 292.5deg,
-    var(--sector-persone) 0 360deg);
+  inset:var(--rim);
   -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
   mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
   opacity:.8;
@@ -196,11 +200,6 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
 /* Alone centrale: la stessa luce, diffusa. */
 .constellation::after{
   inset:18%;
-  background:conic-gradient(from -11.25deg,
-    var(--sector-studi) 0 135deg,
-    var(--sector-campo) 0 247.5deg,
-    var(--sector-impresa) 0 292.5deg,
-    var(--sector-persone) 0 360deg);
   -webkit-mask:radial-gradient(closest-side, #000 0, rgb(0 0 0 / .35) 45%, transparent 100%);
   mask:radial-gradient(closest-side, #000 0, rgb(0 0 0 / .35) 45%, transparent 100%);
   opacity:calc(var(--glow) * .55);
@@ -220,7 +219,7 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
 .orbit-core b{font-size:clamp(12px,2.6cqi,14px);font-weight:500;color:var(--muted);line-height:1.3}
 .orbit-core b span{display:block;font-size:clamp(26px,7cqi,40px);font-weight:600;color:var(--ink);letter-spacing:-.04em;line-height:1}
 .tile{
-  --a:calc(var(--i) * 360deg / var(--n) - 90deg);
+  --a:calc(var(--i) * var(--step) - 90deg);
   position:absolute;left:50%;top:50%;z-index:2;
   width:var(--node);height:var(--node);
   translate:calc(-50% + cos(var(--a)) * var(--r)) calc(-50% + sin(var(--a)) * var(--r));
@@ -236,6 +235,7 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
 .tile[data-sector="impresa"]{--sc:var(--sector-impresa)}
 .tile[data-sector="persone"]{--sc:var(--sector-persone)}
 .tile img{width:62%;height:62%;object-fit:contain}
+img[src="assets/logos/legalsearch.png"]{border-radius:20%}
 .tile:hover,.tile:focus-visible{transform:scale(1.14);z-index:3;box-shadow:0 0 0 7px color-mix(in oklab, var(--sc) 26%, transparent), 0 0 40px 0 color-mix(in oklab, var(--sc) 80%, transparent)}
 .tile:focus-visible{outline-offset:6px;border-radius:50%}
 .tile-label{
@@ -319,7 +319,6 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
   background:linear-gradient(180deg, color-mix(in oklab, var(--accent) 7%, var(--glass)), var(--glass) 40%);
   box-shadow:0 1px 0 rgb(255 255 255 / .05) inset;
   transition:border-color .3s,box-shadow .3s var(--ease);
-  scroll-margin-top:190px;
 }
 :root[data-theme="light"] .shell{background:linear-gradient(180deg, color-mix(in oklab, var(--accent) 5%, #fff), #fff 45%);box-shadow:0 10px 30px -22px rgb(20 24 80 / .35)}
 /* Filo di luce sul bordo superiore, nel colore della famiglia. */
@@ -327,6 +326,14 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
 .shell:hover{border-color:color-mix(in oklab, var(--accent) 50%, transparent);box-shadow:0 24px 50px -30px color-mix(in oklab, var(--accent) 55%, transparent)}
 .shell:hover::before{opacity:1}
 .core{display:flex;flex-direction:column;gap:14px;padding:26px 28px 20px;min-inline-size:0;min-block-size:var(--card-min)}
+/* Una scheda a tutta larghezza lascia affiancati i prodotti dello stesso ambito. */
+@media(min-width:768px){
+  .shell-wide{grid-column:1/-1}
+  .shell-wide .core{display:grid;grid-template-columns:2fr 3fr;gap:12px clamp(32px,5vw,72px);min-block-size:auto;align-items:start}
+  .shell-wide .core > .card-desc{grid-area:1/2}
+  .shell-wide .card-actions{grid-area:2/2;margin:0}
+  .shell-wide .product-details{grid-area:3/2}
+}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mono{width:54px;height:54px;flex:none;display:grid;place-items:center;background:var(--node-paper);border-radius:16px;box-shadow:0 0 0 1px var(--line), 0 0 24px -8px var(--accent)}
 .mono img{width:40px;height:40px;object-fit:contain}
@@ -486,7 +493,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
   .hero .sub{font-size:16px;max-width:45ch}
   .hero-cta{margin-top:26px}
   .btn{font-size:13px;padding:11px 16px 11px 20px;min-height:48px;gap:10px}
-  .constellation{aspect-ratio:auto;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;container-type:normal}
+  .constellation{aspect-ratio:auto;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;container-type:normal}
   .constellation::before,.constellation::after,.orbit-core{display:none}
   .tile{position:static;translate:none;width:auto;height:auto;min-height:84px;padding:10px 4px;border-radius:16px;border-width:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 0 18px -8px var(--sc);color:#20244a}
   .tile img{width:34px;height:34px}
@@ -510,7 +517,6 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
   .family-head h3{font-size:26px}
   .family-head p{font-size:14px}
   .bento{grid-template-columns:1fr;gap:14px}
-  .shell{scroll-margin-top:155px}
   .core{padding:22px 20px 18px;gap:12px}
   .card-name{font-size:26px}
   .chip{font-size:11px}
@@ -530,9 +536,9 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
   footer{padding-top:40px}
   .foot-bottom{margin-top:32px;font-size:11px;gap:12px}
 }
-/* 16 prodotti: su telefono una griglia 4 × 4, una famiglia dopo l'altra. */
+/* Tre colonne sui telefoni per lasciare spazio ai nomi più lunghi. */
 @media (width < 560px){
-  .constellation{gap:6px}
+  .constellation{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .tile{min-height:78px;padding:9px 3px}
   .tile img{width:30px;height:30px}
 }
