@@ -220,9 +220,11 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
 .orbit-core b span{display:block;font-size:clamp(26px,7cqi,40px);font-weight:600;color:var(--ink);letter-spacing:-.04em;line-height:1}
 .tile{
   --a:calc(var(--i) * var(--step) - 90deg);
+  --x:calc(cos(var(--a)) * var(--r));
+  --y:calc(sin(var(--a)) * var(--r));
   position:absolute;left:50%;top:50%;z-index:2;
   width:var(--node);height:var(--node);
-  translate:calc(-50% + cos(var(--a)) * var(--r)) calc(-50% + sin(var(--a)) * var(--r));
+  translate:calc(-50% + var(--x)) calc(-50% + var(--y));
   display:grid;place-items:center;
   border-radius:50%;
   background:color-mix(in oklab, var(--sc) 14%, var(--node-paper));
@@ -475,7 +477,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
 @media(max-width:1200px){.hero-grid{gap:40px}.nav{gap:18px}.nav-links{gap:2px}.stat{padding-inline:20px;gap:12px}.stat .num{font-size:32px}.catalog-result{display:none}}
 @media(max-width:1024px){:root{--wrap:calc(100% - 48px)}.nav-cta{display:none}.hero{padding:140px 0 64px}.hero-grid{gap:30px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.hero .sub{font-size:16px}.stat{display:block;padding:24px}.stat .lbl{max-width:none;margin-top:6px}.family-head{grid-template-columns:150px 1fr}.core{padding:24px 24px 18px}.cta-inner{padding:46px;gap:24px 36px}}
 
-/* Sotto i 768px l'orbita diventa una griglia leggibile, con i nomi sempre visibili. */
+/* Su telefono la ruota resta intera sotto il testo della hero. */
 @media(max-width:767px){
   :root{--wrap:calc(100% - 40px)}
   html{scroll-padding-top:155px}
@@ -493,12 +495,11 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
   .hero .sub{font-size:16px;max-width:45ch}
   .hero-cta{margin-top:26px}
   .btn{font-size:13px;padding:11px 16px 11px 20px;min-height:48px;gap:10px}
-  .constellation{aspect-ratio:auto;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;container-type:normal}
-  .constellation::before,.constellation::after,.orbit-core{display:none}
-  .tile{position:static;translate:none;width:auto;height:auto;min-height:84px;padding:10px 4px;border-radius:16px;border-width:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 0 18px -8px var(--sc);color:#20244a}
-  .tile img{width:34px;height:34px}
-  .tile:hover,.tile:focus-visible{transform:translateY(-2px)}
-  .tile-label{position:static;translate:none;opacity:1;background:none;color:inherit;padding:0;font-size:10px;white-space:normal;text-align:center}
+  .constellation{--rim:clamp(23px,7.5cqi,40px);--node:clamp(36px,12.5cqi,50px)}
+  .tile img{width:70%;height:70%}
+  .tile:hover,.tile:focus-visible{transform:none}
+  /* Il nome del prodotto a fuoco compare sotto il logo centrale, dentro il cerchio. */
+  .tile-label{left:calc(50% - var(--x));top:calc(50% - var(--y) + 24cqi);translate:-50% -50%}
   .panel-cap{gap:6px 16px;font-size:12px}
   .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat{padding:22px 18px}
@@ -536,14 +537,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
   footer{padding-top:40px}
   .foot-bottom{margin-top:32px;font-size:11px;gap:12px}
 }
-/* Tre colonne sui telefoni per lasciare spazio ai nomi più lunghi. */
-@media (width < 560px){
-  .constellation{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .tile{min-height:78px;padding:9px 3px}
-  .tile img{width:30px;height:30px}
-}
 @media(max-width:430px){.nav{gap:8px}.theme-toggle{width:40px;height:40px;min-height:40px;padding:0;font-size:0;flex:none;display:grid;place-items:center}.theme-toggle::before{content:"☀";font-size:18px;line-height:1}:root[data-theme="light"] .theme-toggle::before{content:"☾"}}
-@media(max-width:360px){:root{--wrap:calc(100% - 32px)}.brand{font-size:15px}.nav{padding-inline:10px}.hero h1{font-size:38px}.core{padding:20px 16px 16px}.tile-label{font-size:9px}.hero-cta{gap:8px}.btn{font-size:12px;padding-inline:14px}}
+@media(max-width:360px){:root{--wrap:calc(100% - 32px)}.brand{font-size:15px}.nav{padding-inline:10px}.hero h1{font-size:38px}.core{padding:20px 16px 16px}.hero-cta{gap:8px}.btn{font-size:12px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.btn,.nav-cta,.sector-button[aria-pressed="true"]{border:1px solid ButtonText}.shell,.tile,.mrow,.partner-paths li,.cta-inner{border-color:CanvasText}.constellation::before,.constellation::after,body::before{display:none}}
 :root:not(.js) .catalog-tools,:root:not(.js) .theme-toggle,:root:not(.js) .burger{display:none}
