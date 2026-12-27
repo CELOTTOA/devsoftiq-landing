@@ -123,9 +123,18 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
   @keyframes progress{to{transform:scaleX(1)}}
 }
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
-.brand .mark{width:40px;height:30px;display:grid;place-items:center}
-.brand .mark img{width:40px;height:30px;object-fit:contain}
-.brand .tld{font-weight:400;color:var(--faint);margin-left:-7px}
+.brand .mark{width:44px;height:auto;flex:none}
+:root[data-theme="dark"] .brand .mark{filter:brightness(1.35) contrast(.86) saturate(1.55) drop-shadow(0 1px 5px #68cfff50)}
+/* Sul tema notte schiariamo la scritta mantenendo le tonalità del logo. */
+@media screen and (forced-colors:none){
+  .brand .wordmark{
+    width:8em;aspect-ratio:512/78;overflow:hidden;color:transparent;
+    background:url("logo-wordmark.png?v=20261227") center/100% 100% no-repeat;
+  }
+  :root[data-theme="dark"] .brand .wordmark{
+    filter:invert(1) hue-rotate(180deg) brightness(1.25) saturate(.8);
+  }
+}
 .nav-links{display:flex;gap:6px;margin-left:auto;font-size:14px;color:var(--muted)}
 .nav-links a{padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--ink);background:var(--glass)}
@@ -209,15 +218,14 @@ h1,h2,h3,.card-name{font-family:var(--font-d);font-weight:600;letter-spacing:-.0
   width:34%;aspect-ratio:1;translate:-50% -50%;
   display:grid;place-items:center;align-content:center;gap:6px;
   border-radius:50%;
-  background:radial-gradient(circle at 50% 35%, var(--surface-2), var(--bg-deep));
+  background:radial-gradient(circle at 50% 35%, #fff 20%, #e6ecff 80%);
   border:1px solid var(--line-strong);
   box-shadow:0 0 0 10px var(--glass), 0 30px 60px -30px rgb(0 0 0 / .6);
   text-align:center;
 }
-:root[data-theme="light"] .orbit-core{background:radial-gradient(circle at 50% 35%, #fff, var(--surface-2))}
-.orbit-core img{width:44%;height:auto}
-.orbit-core b{font-size:clamp(12px,2.6cqi,14px);font-weight:500;color:var(--muted);line-height:1.3}
-.orbit-core b span{display:block;font-size:clamp(26px,7cqi,40px);font-weight:600;color:var(--ink);letter-spacing:-.04em;line-height:1}
+.orbit-core img{width:52%;height:auto}
+.orbit-core b{font-size:clamp(12px,2.6cqi,14px);font-weight:500;color:#474d74;line-height:1.3}
+.orbit-core b span{display:block;font-size:clamp(26px,7cqi,40px);font-weight:600;color:#141838;letter-spacing:-.04em;line-height:1}
 .tile{
   --a:calc(var(--i) * var(--step) - 90deg);
   --x:calc(cos(var(--a)) * var(--r));
@@ -477,6 +485,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
 @media(max-width:1200px){.hero-grid{gap:40px}.nav{gap:18px}.nav-links{gap:2px}.stat{padding-inline:20px;gap:12px}.stat .num{font-size:32px}.catalog-result{display:none}}
 @media(max-width:1024px){:root{--wrap:calc(100% - 48px)}.nav-cta{display:none}.hero{padding:140px 0 64px}.hero-grid{gap:30px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.hero .sub{font-size:16px}.stat{display:block;padding:24px}.stat .lbl{max-width:none;margin-top:6px}.family-head{grid-template-columns:150px 1fr}.core{padding:24px 24px 18px}.cta-inner{padding:46px;gap:24px 36px}}
 
+@media(min-width:768px) and (max-width:840px){.nav-links a{padding-inline:8px}}
+
 /* Su telefono la ruota resta intera sotto il testo della hero. */
 @media(max-width:767px){
   :root{--wrap:calc(100% - 40px)}
@@ -484,7 +494,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
   .nav{top:12px;padding:8px 8px 8px 14px;border-radius:18px;gap:10px}
   .nav::after{left:14px;right:14px}
   .brand{font-size:17px;gap:8px}
-  .brand .mark,.brand .mark img{width:34px;height:26px}
+  .brand .mark{width:36px}
   .nav-links{display:none}
   .theme-toggle{margin-left:auto;font-size:11px;min-height:38px;padding:7px 11px}
   .burger{display:block}
@@ -537,7 +547,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--gla
   footer{padding-top:40px}
   .foot-bottom{margin-top:32px;font-size:11px;gap:12px}
 }
-@media(max-width:430px){.nav{gap:8px}.theme-toggle{width:40px;height:40px;min-height:40px;padding:0;font-size:0;flex:none;display:grid;place-items:center}.theme-toggle::before{content:"☀";font-size:18px;line-height:1}:root[data-theme="light"] .theme-toggle::before{content:"☾"}}
+@media(max-width:430px){.nav{gap:8px}.theme-toggle{width:40px;height:40px;min-height:40px;padding:0;font-size:0;flex:none;justify-content:center;gap:0}.theme-toggle::before{content:"☀";font-size:18px;line-height:1}:root[data-theme="light"] .theme-toggle::before{content:"☾"}}
 @media(max-width:360px){:root{--wrap:calc(100% - 32px)}.brand{font-size:15px}.nav{padding-inline:10px}.hero h1{font-size:38px}.core{padding:20px 16px 16px}.hero-cta{gap:8px}.btn{font-size:12px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.btn,.nav-cta,.sector-button[aria-pressed="true"]{border:1px solid ButtonText}.shell,.tile,.mrow,.partner-paths li,.cta-inner{border-color:CanvasText}.constellation::before,.constellation::after,body::before{display:none}}

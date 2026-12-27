@@ -15,6 +15,8 @@ Poi apri `http://localhost:8080`.
 - `index.html`: contenuti, metadati e dati strutturati.
 - `assets/site.css`: layout responsive e temi scuro/chiaro.
 - `assets/site.js`: filtro per settore, tema, animazioni di ingresso e menu mobile.
+- `assets/logo-mark.webp` e `assets/logo-wordmark.png` contengono il simbolo e la scritta di devsoftiq.cloud, ricavati dal file locale `Logo_devsoftiq.cloud.png`. La barra, la ruota e il piè di pagina condividono il simbolo da 320 px. Sul tema scuro la scritta usa la sagoma originale con colori più chiari.
+- `assets/logo-mark.png` è il simbolo trasparente da 512×337 per i dati strutturati. `assets/logos/devsoftiq.png` è la variante da 176×116. Le icone da 32 e 192 px e quella Apple da 180 px riprendono il solo simbolo.
 - `assets/logos/`: loghi originali dei prodotti.
 - `privacy.html`, `cookie.html`, `note-legali.html`, `termini.html`: informazioni legali della vetrina.
 - `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`: configurazione della pubblicazione statica.
@@ -54,7 +56,9 @@ La home usa titolo e descrizione dedicati ai software per professionisti e impre
 
 GitHub Pages ha **Enforce HTTPS** attivo; il dominio canonico è `https://devsoftiq.cloud/`.
 
-`assets/og-devsoftiq.png` è l'anteprima di condivisione. `assets/logos/indexos-azienda.webp` è la variante ottimizzata per i loghi di 38–40 pixel; il PNG originale resta disponibile. Il meta tag di verifica Google è conservato nella home.
+`assets/og-devsoftiq.png` è l'anteprima di condivisione. Se cambia il marchio, aggiornare anche questa immagine, le icone, le dimensioni in JSON-LD e la versione degli URL nelle cinque pagine e in `assets/site.css`. Le immagini Facebook in `social_assets/` sono separate dalle risorse caricate dal sito.
+
+`assets/logos/indexos-azienda.webp` è la variante ottimizzata per i loghi di 38–40 pixel; il PNG originale resta disponibile. Il meta tag di verifica Google è conservato nella home.
 
 Per il monitoraggio, inviare `https://devsoftiq.cloud/sitemap.xml` nella proprietà verificata di Google Search Console e usare Controllo URL sulla home. La configurazione del codice non equivale all'avvenuta indicizzazione.
 
